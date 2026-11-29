@@ -27,9 +27,11 @@ h1{display:block;text-align:center;margin:0 0 56px;font-family:"Press Start 2P",
 .body{margin:0}
 .js .body>*{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
 .js .body>.on{opacity:1;transform:none}
-.cmd{margin:0 0 4px}
+/* больше воздуха между командой и её выводом */
+.cmd{margin:0 0 14px}
 .cmd::before{content:"$ ";color:var(--green);font-weight:700}
-.out{margin:0 0 28px;padding-left:20px;color:var(--ink)}
+/* единый шаг между всеми секциями: 44px */
+.out{margin:0 0 44px;padding-left:20px;color:var(--ink)}
 .out a{margin-right:14px}
 a{color:var(--green);text-underline-offset:4px}
 a:hover{background:var(--green);color:#000;text-decoration:none}
@@ -37,8 +39,25 @@ a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .m{color:var(--muted)}
 .n{color:#ffb02e;font-weight:700}
 
+/* stack chips */
+.chips{
+  display:flex; flex-wrap:wrap; gap:8px;
+}
+.chip{
+  display:inline-block;
+  padding:6px 10px;
+  font:700 13px/1 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  letter-spacing:.06em;
+  color:var(--green);
+  background:#0a0a0a;
+  border:1px solid var(--green);
+  transition:background .12s ease, color .12s ease, transform .12s ease;
+}
+.chip:hover{ background:var(--green); color:#000; }
+
+/* CTA наследует отступ .out, здесь только центрирование */
 .cta{
-  display:flex; justify-content:center; margin:36px 0 0;
+  display:flex; justify-content:center;
 }
 .cta a{
   display:inline-block; padding:14px 28px;
@@ -109,7 +128,18 @@ a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
     </p>
 
     <p class="cmd">cat stack.txt</p>
-    <p class="out">Python · C++ · NumPy · YOLO · Cellpose · Pentest · OSINT · Burp Suite · Nmap · Linux</p>
+    <p class="out chips">
+      <span class="chip">Python</span>
+      <span class="chip">C++</span>
+      <span class="chip">NumPy</span>
+      <span class="chip">YOLO</span>
+      <span class="chip">Cellpose</span>
+      <span class="chip">Pentest</span>
+      <span class="chip">OSINT</span>
+      <span class="chip">Burp Suite</span>
+      <span class="chip">Nmap</span>
+      <span class="chip">Linux</span>
+    </p>
 
     <p class="cmd">ls startups/</p>
     <p class="out">
@@ -276,7 +306,6 @@ a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 
       c.clearRect(0,0,SW,SH);
 
-      /* thin smoke wisp — spawn density lowered (was 40) */
       if (outK > 0.05 && outK < 0.95){
         var sK = (outK - 0.05) / 0.90;
         var rate = 18 * Math.sin(Math.PI * sK);
